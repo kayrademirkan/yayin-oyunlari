@@ -1,0 +1,20 @@
+import { nota, his, tel, dum, tek, calici } from '../ortak/ses.js';
+export const ses = calici({
+  tek, dum,
+  kay(t) { his(t, 0.09, { f: 1500, q: 1.2, g: 0.09, at: 0.03 }); },
+  foto(t) { nota(880, t, 0.06, { tip: 'triangle', g: 0.07, son: 660 }); },
+  kalp(t) { nota(62, t, 0.16, { son: 40, g: 0.6 }); nota(56, t + 0.17, 0.18, { son: 36, g: 0.45 }); },
+  geliyor(t) { [622, 740].forEach((f, i) => nota(f, t + i * 0.13, 0.22, { tip: 'triangle', g: 0.15 })); },
+  burada(t) { [740, 988, 1245].forEach((f, i) => tel(f, t + i * 0.06, 0.16)); nota(196, t, 0.9, { tip: 'sawtooth', g: 0.05 }); },
+  gordu(t) { [233, 247, 330].forEach(f => nota(f, t, 0.6, { tip: 'sawtooth', g: 0.08 })); dum(t); his(t, 0.2, { f: 900, g: 0.3 }); },
+  gitti(t) { nota(660, t, 0.25, { son: 330, g: 0.12 }); },
+  titre(t) { for (const b of [0, 0.22]) for (let i = 0; i < 7; i++) nota(148, t + b + i * 0.022, 0.03, { tip: 'square', g: 0.12 }); tel(1175, t + 0.02, 0.1); },
+  kedi(t) { nota(420, t, 0.24, { tip: 'sawtooth', g: 0.08, son: 860 }); nota(860, t + 0.22, 0.42, { tip: 'sawtooth', g: 0.08, son: 380 }); nota(840, t, 0.6, { tip: 'triangle', g: 0.08, son: 640 }); },
+  ucak(t) { his(t, 1.5, { f: 700, q: 0.5, g: 0.3, at: 0.6 }); [784, 988, 1175, 1568].forEach((f, i) => tel(f, t + i * 0.12, 0.15)); },
+  dip(t) { [392, 523, 659].forEach((f, i) => tel(f, t + i * 0.1, 0.16)); },
+  felaket(t) { nota(1319, t, 0.12, { g: 0.3 }); nota(1760, t + 0.07, 0.3, { g: 0.25 }); [196, 185, 139].forEach((f, i) => nota(f, t + 0.45 + i * 0.3, 0.6, { tip: 'sawtooth', g: 0.09 })); nota(70, t + 0.4, 1.4, { son: 34, g: 0.6 }); his(t + 0.4, 0.6, { f: 300, g: 0.35 }); },
+  yaziyor(t) { [0, 0.09, 0.2].forEach(d => his(t + d, 0.03, { f: 3400, g: 0.1 })); },
+  mesaj(t) { nota(1047, t, 0.1, { tip: 'triangle', g: 0.2 }); nota(1397, t + 0.09, 0.25, { tip: 'triangle', g: 0.18 }); },
+  kazandi(t) { his(t, 0.12, { f: 1800, g: 0.25 }); dum(t + 0.75); [392, 494, 587, 784, 587, 784, 988].forEach((f, i) => tel(f, t + 0.9 + i * 0.12, 0.18)); },
+  bitti(t) { [523, 392, 294, 196].forEach((f, i) => nota(f, t + i * 0.16, 0.3, { tip: 'triangle', g: 0.16 })); },
+});
